@@ -1,3 +1,6 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:Project=genasis
+# AI-NOTICE:Modification=CLI display text; upstream notices retained
 import getpass
 import json
 
@@ -131,7 +134,7 @@ def get_menu_items(context):
             menu_items.append(("Set up local administrator", manage_local_administrator_password))
     menu_items += [
         ("Reset configuration to defaults", reset_configuration),
-        ("Open TrueNAS CLI Shell", cli),
+        ("Open geNASis CLI Shell", cli),
         ("Open Linux Shell", shell),
         ("Reboot", reboot),
         ("Shutdown", shutdown),

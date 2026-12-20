@@ -1,3 +1,6 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:Project=genasis
+# AI-NOTICE:Modification=CLI display text; upstream notices retained
 import re
 import socket
 import time
@@ -266,7 +269,7 @@ class Context:
                     error = 'middleware is not responding'
                     recoverable_error = True
                 elif isinstance(e, ClientException) and e.errno == ClientException.ENOTAUTHENTICATED:
-                    error = 'You are not authorized to use TrueNAS CLI'
+                    error = 'You are not authorized to use the geNASis CLI'
                 elif isinstance(e, ClientException) and e.error == 'Failed connection handshake':
                     error = e.error
                     recoverable_error = True

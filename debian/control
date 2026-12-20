@@ -30,5 +30,5 @@ Depends: ${misc:Depends},
          python3-pyparsing (>= 3.0.0b2),
          python3-setuptools,
          python3-yaml
-Description: TrueNAS Command Line Interface
- TrueNAS Command Line Interface
+Description: geNASis Command Line Interface
+ geNASis Command Line Interface
