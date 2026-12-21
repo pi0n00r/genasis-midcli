@@ -3,6 +3,7 @@
 # AI-NOTICE:Modification=CLI display text; upstream notices retained
 import getpass
 import json
+import os
 
 from midcli.gui.base.app import run_app
 from midcli.gui.network.configuration import NetworkConfiguration
@@ -41,8 +42,11 @@ def manage_local_administrator_password(context):
         print()
         number = input(f"Enter an option from 1-{len(local_administrators)}: ")
         try:
-            user = local_administrators[int(number) - 1]
-        except (KeyError, ValueError):
+            choice = int(number)
+            if not 1 <= choice <= len(local_administrators):
+                raise ValueError
+            user = local_administrators[choice - 1]
+        except ValueError:
             print("Invalid choice")
             return
 
@@ -51,17 +55,20 @@ def manage_local_administrator_password(context):
         print()
     else:
         print("Please select Web UI authentication method:\n")
-        print("1) Administrative user (admin)")
+        print("1) Administrative user")
         print("2) Root user (not recommended)")
         print()
         number = input("Enter an option from 1-2: ")
+        # Older installations retain the truenas_admin identity.  New geNASis
+        # installations ship genasis_admin with the same fixed administrator UID.
+        admin_username = "genasis_admin" if os.path.isdir("/home/genasis_admin") else "truenas_admin"
         try:
-            username = {"1": "admin", "2": "root"}[number]
+            username = {"1": admin_username, "2": "root"}[number]
         except KeyError:
             print("Invalid choice")
             return
 
-        print(f"Setting up local administrator {username}")
+        print("Setting up local administrator")
         print()
 
     while True:
